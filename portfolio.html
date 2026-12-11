@@ -1,0 +1,611 @@
+<html>
+  <body>
+    <h1>Hello World</h1>
+    <p>Welcome to VS Code</p>
+  </body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Varshini N - Computer Science Engineering Student Portfolio">
+<title>Varshini N | Portfolio</title>
+
+<style>
+:root {
+    --bg: #080f20;
+    --card: #121e38;
+    --teal: #42e5d2;
+    --purple: #9b8cff;
+    --text: #f4f6ff;
+    --muted: #aab5cc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: var(--teal);
+    z-index: 1000;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,15,32,0.95);
+    border-bottom: 1px solid #25314b;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--teal);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--teal);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.tag {
+    color: var(--teal);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--teal), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 550px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 11px 20px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #19a9b5, #6c5ce7);
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn.outline {
+    background: transparent;
+    border: 1px solid #52617c;
+}
+
+.card {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid #293956;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--teal);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: var(--teal);
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 9px 0;
+    border-bottom: 1px solid #293956;
+    font-size: 13px;
+}
+
+.info span:first-child {
+    color: var(--teal);
+}
+
+.info span:last-child {
+    color: var(--muted);
+    text-align: right;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    color: var(--teal);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.about-text {
+    color: var(--muted);
+    max-width: 850px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.project-card p,
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.skill {
+    padding: 9px 17px;
+    border-radius: 20px;
+    background: #1b3150;
+    color: var(--teal);
+    border: 1px solid #34506c;
+    font-size: 13px;
+}
+
+.goal-card {
+    border-left: 3px solid var(--teal);
+}
+
+.contact-card {
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid #293956;
+    font-size: 13px;
+}
+
+#topBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #081020;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 4px;
+}
+
+@media(max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #121e38;
+        flex-direction: column;
+        padding: 25px;
+        gap: 18px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+<nav>
+    <div class="logo">Varshini.</div>
+
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation" aria-expanded="false">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home" class="container hero">
+
+    <div>
+        <div class="tag">B.TECH CSE STUDENT · REVA UNIVERSITY</div>
+
+        <h1>Hello, I'm<br>
+            <span>Varshini N.</span>
+        </h1>
+
+        <p>
+            I am a Computer Science student building a strong
+            foundation in programming, problem solving, and
+            web development. This portfolio shares what I am
+            learning and the goals I am working toward.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore My Work</a>
+            <a href="https://github.com/varshini0721"
+               target="_blank" rel="noopener"
+               class="btn outline">GitHub Profile</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Academic Summary</h3>
+
+        <div class="info">
+            <span>Name</span>
+            <span>Varshini N</span>
+        </div>
+
+        <div class="info">
+            <span>SRN</span>
+            <span>R25EF302</span>
+        </div>
+
+        <div class="info">
+            <span>Degree</span>
+            <span>B.Tech CSE</span>
+        </div>
+
+        <div class="info">
+            <span>University</span>
+            <span>REVA University</span>
+        </div>
+
+        <div class="info">
+            <span>Year</span>
+            <span>2nd Year, 3rd Semester</span>
+        </div>
+
+        <div class="info">
+            <span>Section</span>
+            <span>F</span>
+        </div>
+
+        <div class="info">
+            <span>Course</span>
+            <span>Portfolio Building</span>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="container">
+    <div class="section-subtitle">GET TO KNOW ME</div>
+    <h2 class="section-title">About Me</h2>
+
+    <p class="about-text">
+        My name is Varshini N. I am a second-year B.Tech
+        Computer Science and Engineering student at
+        REVA University, currently in the 3rd semester.
+
+        I am interested in programming, problem solving,
+        and learning how web technologies are used to
+        build useful experiences.
+
+        I am strengthening my technical foundations
+        through coursework and regular practice.
+    </p>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="container">
+    <div class="section-subtitle">MY WORK</div>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="grid">
+        <div class="card project-card">
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                A responsive one-page portfolio website
+                created using HTML, CSS, and JavaScript.
+                It presents my introduction, academic
+                background, technical skills, and
+                learning goals.
+            </p>
+
+            <br>
+
+            <a href="https://github.com/varshini0721"
+               target="_blank" rel="noopener"
+               class="btn">View GitHub</a>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills" class="container">
+    <div class="section-subtitle">WHAT I KNOW</div>
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Web Development</h3>
+            <div class="skills">
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Developer Tools</h3>
+            <div class="skills">
+                <span class="skill">Git</span>
+                <span class="skill">GitHub</span>
+                <span class="skill">Visual Studio Code</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Core Concepts</h3>
+            <div class="skills">
+                <span class="skill">Problem Solving</span>
+                <span class="skill">AI Prompting</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- GOALS SECTION -->
+<section id="goals" class="container">
+    <div class="section-subtitle">MY FUTURE PLANS</div>
+    <h2 class="section-title">Career & Learning Goals</h2>
+
+    <div class="card goal-card">
+        <h3>Continuous Learning</h3>
+
+        <p>
+            My immediate goal is to strengthen programming
+            fundamentals, practice problem solving, and
+            build practical work that helps me understand
+            core software development concepts.
+
+            Over time, I want to develop the skills and
+            experience needed for software development
+            internships and future roles.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="container">
+    <div class="section-subtitle">LET'S CONNECT</div>
+    <h2 class="section-title">Contact</h2>
+
+    <div class="card contact-card">
+        <h3>Find Me on GitHub</h3>
+
+        <p>
+            Explore my profile and follow my learning journey.
+        </p>
+
+        <br>
+
+        <a href="https://github.com/varshini0721"
+           target="_blank" rel="noopener"
+           class="btn">Visit My GitHub Profile</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Varshini N | B.Tech CSE | REVA University</p>
+    <p>Built with HTML, CSS and JavaScript</p>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute("aria-label",
+        isOpen ? "Close navigation" : "Open navigation");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation");
+    });
+});
+
+// Reading progress indicator
+window.addEventListener("scroll", () => {
+    const totalHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        totalHeight > 0
+        ? (window.scrollY / totalHeight) * 100
+        : 0;
+
+    document.getElementById("progress")
+        .style.width = progress + "%";
+
+    // Back to top button
+    document.getElementById("topBtn").style.display =
+        window.scrollY > 300 ? "block" : "none";
+});
+
+// Back to top
+document.getElementById("topBtn")
+    .addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+// Active navigation highlighting
+const sections = document.querySelectorAll("section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            navItems.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") ===
+                    "#" + entry.target.id
+                );
+            });
+        }
+    });
+}, { threshold: 0.3 });
+
+sections.forEach(section => observer.observe(section));
+
+</script>
+
+</body>
+</html>
